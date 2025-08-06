@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Registration Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background-color: white;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      max-width: 500px;
+      width: 100%;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+      color: #444;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: #2575fc;
+      outline: none;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background-color: #2575fc;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover:enabled {
+      background-color: #1a5edb;
+    }
+
+    button:disabled {
+      background-color: #aaa;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Student Registration Form</h2>
+    <form id="registrationForm" novalidate>
+      <div class="form-group">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" />
+        <div class="error" id="nameError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" />
+        <div class="error" id="emailError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="contact">Contact Number:</label>
+        <input type="text" id="contact" />
+        <div class="error" id="contactError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" />
+        <div class="error" id="dobError"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Gender:</label>
+        <select id="gender">
+          <option value="">--Select--</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+        <div class="error" id="genderError"></div>
+      </div>
+
+      <button type="submit" id="submitBtn" disabled>Submit</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('registrationForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const contactInput = document.getElementById('contact');
+    const dobInput = document.getElementById('dob');
+    const genderInput = document.getElementById('gender');
+
+    const nameError = document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+    const contactError = document.getElementById('contactError');
+    const dobError = document.getElementById('dobError');
+    const genderError = document.getElementById('genderError');
+
+    function validateName() {
+      const name = nameInput.value.trim();
+      if (!/^[A-Za-z ]{3,}$/.test(name)) {
+        nameError.textContent = "Enter a valid name (min 3 letters)";
+        return false;
+      }
+      nameError.textContent = "";
+      return true;
+    }
+
+    function validateEmail() {
+      const email = emailInput.value.trim();
+      if (!/^\S+@\S+\.\S+$/.test(email)) {
+        emailError.textContent = "Enter a valid email";
+        return false;
+      }
+      emailError.textContent = "";
+      return true;
+    }
+
+    function validateContact() {
+      const contact = contactInput.value.trim();
+      if (!/^[0-9]{10}$/.test(contact)) {
+        contactError.textContent = "Enter a 10-digit number";
+        return false;
+      }
+      contactError.textContent = "";
+      return true;
+    }
+
+    function validateDOB() {
+      const dob = dobInput.value.trim();
+      if (!dob) {
+        dobError.textContent = "Please select your date of birth";
+        return false;
+      }
+      dobError.textContent = "";
+      return true;
+    }
+
+    function validateGender() {
+      if (!genderInput.value) {
+        genderError.textContent = "Please select gender";
+        return false;
+      }
+      genderError.textContent = "";
+      return true;
+    }
+
+    function validateForm() {
+      const isValid =
+        validateName() &&
+        validateEmail() &&
+        validateContact() &&
+        validateDOB() &&
+        validateGender();
+
+      submitBtn.disabled = !isValid;
+    }
+
+    nameInput.addEventListener('input', validateForm);
+    emailInput.addEventListener('input', validateForm);
+    contactInput.addEventListener('input', validateForm);
+    dobInput.addEventListener('change', validateForm);
+    genderInput.addEventListener('change', validateForm);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert("Form submitted successfully!");
+      form.reset();
+      submitBtn.disabled = true;
+    });
+  </script>
+</body>
+</html>
